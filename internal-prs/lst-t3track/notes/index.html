@@ -54,13 +54,14 @@ small,.note{color:var(--dim);font-size:.85rem}
 <body>
 <header>
 <h1>T3 tracks in LST, notes for PR 327</h1>
-<p class="ver">Version 3, 23 December 2026, for commit af34871c6a1 of <a href="https://github.com/SegmentLinking/cmssw/pull/327">PR 327</a></p>
+<p class="ver">Version 4, 23 December 2026, for commit af34871c6a1 of <a href="https://github.com/SegmentLinking/cmssw/pull/327">PR 327</a></p>
 <p>The PR turns leftover triplets (T3, mini-doublets in three outer tracker layers) into track candidates and retrains the T3, T5 and T4 DNNs. This page collects the results. Every table and plot is marked as one of two things.</p>
 <p><span class="tag lst">LST output</span> the track candidates that LST makes and that seed mkFit.<br><span class="tag gen">hltGeneralTracks</span> the final HLT tracks, after mkFit, the final fit, the track selection and the merging.</p>
 <p class="phone">On a narrow screen the tables scroll sideways.</p>
 </header>
 <h3 id="changes">Versions</h3>
 <ul>
+<li><b>Version 4.</b> The plan in <a href="#next">section 7</a> is simpler. The cluster widths become inputs of the T3 DNN and the short track rule is meant to go.</li>
 <li><b>Version 3.</b> The final track selection stays as it is, <a href="#next">section 7</a> is changed accordingly.</li>
 <li><b>Version 2.</b> <a href="#next">Section 7</a> now lists everything that is being tested for the next version of the PR. No numbers have changed.</li>
 <li><b>Version 1.</b> First version. New compared with the PR thread:
@@ -193,13 +194,14 @@ small,.note{color:var(--dim);font-size:.85rem}
 <li>More weight for displaced T3s at high pT in the training, to keep the high pT displaced muons in pileup without the gun.</li>
 <li>A better T3 pT in the endcap. The hits of the 2S modules are moved along their strips to where the T3 crosses them, because the strips are 5 cm long there.</li>
 <li>The chi2 of the T3 to a helix, made with the same moved hits, as an input.</li>
+<li>The widths of the six clusters as inputs, in place of the width rule of <a href="#width">section 6</a>.</li>
 <li>The number of clusters around the hit as an input, see <a href="#width">section 6</a>.</li>
 <li>The T4 DNN without its two inputs from the circle fit.</li>
 </ul>
 <p>Selection of the T3 tracks</p>
 <ul>
-<li>The pT cut on the T3 candidates and the width rule of <a href="#width">section 6</a>, with the factor and the cuts set again after the retraining.</li>
-<li>A looser short track rule. With fewer fake T3 candidates it may remove fewer of the displaced particles that LST has found. The final track selection stays as it is.</li>
+<li>The pT cut on the T3 candidates.</li>
+<li>No short track rule. It is only needed because many fake T3 candidates get through and because mkFit often does not extend the true ones. Both are being worked on, so that the rule can go. The final track selection stays as it is.</li>
 </ul>
 <p>Results will be added when they are final.</p>
 
