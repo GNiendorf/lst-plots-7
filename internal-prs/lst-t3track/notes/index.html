@@ -146,10 +146,10 @@ small,.note{color:var(--dim);font-size:.85rem}
 <li>it has the highest D/F of the T3s that share a mini-doublet with it</li>
 <li>it does not continue the pixel track of a pT3 or pLS candidate. A particle that scatters leaves a pixel track that ends and a T3 farther out</li>
 </ol>
-<p>The cut of 0.55 was chosen on other events, so that the fake rate of hltGeneralTracks is about 0.2 points above the release. It has to be chosen again after every training. After LST nothing changes. mkFit extends the T3 candidates, and the final track selection is the one of the release. Where the LST candidates are used directly as tracks, the T3 candidates are skipped, because nothing would extend them.</p>
+<p>The cut of 0.55 was chosen on other events, so that the fake rate of hltGeneralTracks is about 0.2 points above the release. It has to be chosen again after every training. After LST nothing changes. mkFit extends the T3 candidates, and the final track selection is the one of the release. Workflows that turn the LST candidates directly into tracks do not use the T3 candidates.</p>
 <p><b>T3 DNN.</b> There is one T3 DNN. It decides which T3s are built, with one cut on P + D, and which of them become track candidates. It has 14 new inputs:</p>
 <ul>
-<li>for each of the three mini-doublets, how well its direction agrees with the circle of the T3. A circle fits any three hits, so this is what tells a real T3 from a fake one</li>
+<li>for each of the three mini-doublets, how well its direction agrees with the circle of the T3. Any three hits lie on some circle, so the circle alone does not tell a real T3 from three random hits. In a real T3 the mini-doublets also point along that circle</li>
 <li>the distance of the middle mini-doublet from the r-z line through the other two</li>
 <li>the number of mini-doublets in each of the three modules</li>
 <li>dxy of the circle</li>
