@@ -149,10 +149,10 @@ small,.note{color:var(--dim);font-size:.85rem}
 <li>its displaced score is more than 0.55 times its fake score</li>
 <li>it shares at most one hit with the other candidates</li>
 <li>no other T3 that shares a mini-doublet with it has a higher ratio of the displaced to the fake score</li>
-<li>it does not continue the pixel track of a pT3 or pLS candidate. A particle that scatters leaves a pixel track that ends and a T3 farther out</li>
+<li>it is not the second half of a scattered particle that already has a pT3 or pLS candidate. At the kink the pixel candidate ends and a T3 starts. Only 3 to 6% of these pairs lie on one helix, so they cannot be joined to a pT3, and the T3 would be a duplicate. It is dropped if the pixel helix, followed outward, passes the first hit of the T3 within 3 cm in r-phi and 4 cm in z, with the same charge, a radius within 10% and a direction within 0.15 rad</li>
 </ol>
 <p>The cut of 0.55 was chosen on other events, so that the fake rate of hltGeneralTracks is about 0.2 points above the release. It has to be chosen again after every training. After LST nothing changes. mkFit extends the T3 candidates, and the final track selection is the one of the release. Workflows that turn the LST candidates directly into tracks do not use the T3 candidates.</p>
-<p><b>T3 DNN.</b> The same T3 DNN is used for both decisions. It has 14 new inputs:</p>
+<p><b>T3 DNN.</b> The T3 DNN has 14 new inputs:</p>
 <ul>
 <li>for each of the three mini-doublets, how well its direction agrees with the circle of the T3. Any three hits lie on some circle, so the circle alone does not tell a real T3 from three random hits. In a real T3 the mini-doublets also point along that circle</li>
 <li>the distance of the middle mini-doublet from the r-z line through the other two</li>
