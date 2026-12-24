@@ -161,7 +161,37 @@ small,.note{color:var(--dim);font-size:.85rem}
 <li>it is not the second half of a scattered particle that already has a pT3 or pLS candidate. At the kink the pixel candidate ends and a T3 starts. Only 3 to 6% of these pairs lie on one helix, so they cannot be joined to a pT3, and the T3 would be a duplicate. It is dropped if the pixel helix, followed outward, passes the first hit of the T3 within 3 cm in r-phi and 4 cm in z, with the same charge, a radius within 10% and a direction within 0.15 rad</li>
 </ol>
 <p>The cut of 0.55 was chosen on other events, so that the fake rate of hltGeneralTracks is about 0.2 points above the release. It has to be chosen again after every training. After LST nothing changes. mkFit extends the T3 candidates, and the final track selection is the one of the release. Workflows that turn the LST candidates directly into tracks do not use the T3 candidates.</p>
-<p><b>T3 DNN.</b> The T3 DNN has 14 new inputs:</p>
+<h3 id="cut">Tighter cuts for the track candidates</h3>
+<p>The table shows this PR with a tighter cut in item 4. The samples and events are those of sections 2 and 4. Nothing else changes, also not the DNNs.</p>
+<figure class="tab"><figcaption>Ratio of the displaced to the fake score that a T3 needs to become a track candidate, 2.0, 1.0 or 0.55 as in this PR [%].</figcaption><div class="scroll" tabindex="0"><table><thead><tr><th></th><th>release</th><th>+ DNNs, no T3 tracks</th><th>above 2.0</th><th>above 1.0</th><th>above 0.55 (this PR)</th></tr></thead><tbody>
+<tr class="grp"><th colspan="6">hltGeneralTracks</th></tr>
+<tr><th scope="row">efficiency, r 2.5 to 60 cm, displaced Higgs</th><td>66.12</td><td>70.64</td><td>73.89</td><td>75.11</td><td>76.32</td></tr>
+<tr><th scope="row">efficiency, r 2.5 to 60 cm, displaced muons with pileup</th><td>5.92</td><td>11.96</td><td>12.43</td><td>12.78</td><td>13.18</td></tr>
+<tr><th scope="row">efficiency, r 2.5 to 60 cm, ttbar</th><td>71.46</td><td>72.06</td><td>76.32</td><td>77.29</td><td>77.96</td></tr>
+<tr><th scope="row">efficiency, r 2.5 to 60 cm, QCD</th><td>65.63</td><td>66.85</td><td>69.92</td><td>70.90</td><td>71.72</td></tr>
+<tr><th scope="row">efficiency, prompt, ttbar</th><td>91.41</td><td>91.43</td><td>91.71</td><td>91.77</td><td>91.81</td></tr>
+<tr><th scope="row">efficiency, prompt, QCD</th><td>90.37</td><td>90.50</td><td>90.67</td><td>90.74</td><td>90.77</td></tr>
+<tr><th scope="row">fake rate, ttbar</th><td>0.87</td><td>0.91</td><td>0.96</td><td>1.02</td><td>1.11</td></tr>
+<tr><th scope="row">fake rate, QCD</th><td>1.05</td><td>1.07</td><td>1.13</td><td>1.20</td><td>1.29</td></tr>
+<tr><th scope="row">fake rate without pixel hits, ttbar</th><td>2.35</td><td>2.76</td><td>3.20</td><td>3.82</td><td>4.79</td></tr>
+<tr><th scope="row">fake rate without pixel hits, QCD</th><td>3.93</td><td>4.04</td><td>4.49</td><td>5.13</td><td>6.10</td></tr>
+<tr><th scope="row">fake rate above 10 GeV, ttbar</th><td>1.62</td><td>1.58</td><td>2.16</td><td>2.89</td><td>3.96</td></tr>
+<tr><th scope="row">fake rate above 10 GeV, QCD</th><td>6.11</td><td>5.99</td><td>6.41</td><td>6.81</td><td>7.26</td></tr>
+<tr><th scope="row">duplicate rate, ttbar</th><td>1.02</td><td>1.00</td><td>1.06</td><td>1.09</td><td>1.13</td></tr>
+<tr><th scope="row">duplicate rate, QCD</th><td>1.00</td><td>0.98</td><td>1.04</td><td>1.07</td><td>1.11</td></tr>
+<tr class="grp"><th colspan="6">LST output</th></tr>
+<tr><th scope="row">efficiency, r 2.5 to 60 cm, displaced Higgs</th><td>67.24</td><td>72.01</td><td>75.69</td><td>77.28</td><td>78.85</td></tr>
+<tr><th scope="row">efficiency, r 2.5 to 60 cm, displaced muons with pileup</th><td>6.10</td><td>12.54</td><td>13.47</td><td>14.11</td><td>14.87</td></tr>
+<tr><th scope="row">efficiency, r 2.5 to 60 cm, ttbar</th><td>73.23</td><td>74.08</td><td>79.33</td><td>80.80</td><td>81.89</td></tr>
+<tr><th scope="row">efficiency, r 2.5 to 60 cm, QCD</th><td>68.97</td><td>69.79</td><td>73.76</td><td>75.23</td><td>76.39</td></tr>
+<tr><th scope="row">fake rate, ttbar</th><td>1.76</td><td>1.94</td><td>2.02</td><td>2.16</td><td>2.37</td></tr>
+<tr><th scope="row">fake rate, QCD</th><td>2.71</td><td>2.64</td><td>2.73</td><td>2.87</td><td>3.11</td></tr>
+<tr><th scope="row">duplicate rate, ttbar</th><td>2.52</td><td>2.72</td><td>3.13</td><td>3.30</td><td>3.47</td></tr>
+<tr><th scope="row">duplicate rate, QCD</th><td>2.52</td><td>2.69</td><td>3.09</td><td>3.27</td><td>3.41</td></tr>
+</tbody></table></div></figure>
+<p>Against 1.0 the cut of 0.55 gives 1.2 points for the displaced Higgs sample, 0.4 for displaced muons, 0.7 in ttbar and 0.8 in QCD, for 1.8 more fakes per event in ttbar and 2.1 in QCD. Above 10 GeV the fake rate depends most on this cut.</p>
+<h3 id="t3dnn">T3 DNN and its training</h3>
+<p>The T3 DNN has 14 new inputs:</p>
 <ul>
 <li>for each of the three mini-doublets, how well its direction agrees with the circle of the T3. Any three hits lie on some circle, so the circle alone does not tell a real T3 from three random hits. In a real T3 the mini-doublets also point along that circle</li>
 <li>the distance of the middle mini-doublet from the r-z line through the other two</li>
@@ -169,7 +199,7 @@ small,.note{color:var(--dim);font-size:.85rem}
 <li>dxy of the circle</li>
 <li>the widths of the six clusters, in strips and at most 8. Fake T3s have wide clusters more often than true ones</li>
 </ul>
-<p><b>Training.</b> 500 ttbar and 500 QCD events with 200 pileup collisions. T3s that no candidate uses count 30 times more, because the cut for track candidates is only applied to them. True displaced T3s above 5 GeV are rare and count at least 3% of the fakes in their bin of pT and dxy. The T5 and T4 DNNs read the T3 scores and are retrained after it. The recipe is in <span class="n">analysis/DNN/README.md</span>.</p>
+<p><b>Training.</b> 500 ttbar and 500 QCD events with 200 pileup collisions. For the training sample the cut on the T3 DNN is off, and the rest of LST runs with the DNNs that are to be replaced. A T3 that shares at most one of its six hits with the pT5, pT3, T5 and T4 candidates of that run counts 30 times more in the training, real or fake. The cut for track candidates is only applied to such T3s, and without the weight most real T3s in the training belong to longer candidates. True displaced T3s above 5 GeV are rare and count at least 3% of the fakes in their bin of pT and dxy. The T5 and T4 DNNs read the T3 scores and are retrained after it. The recipe is in <span class="n">analysis/DNN/README.md</span>.</p>
 
 <h2 id="muons">4. Displaced muons and Higgs decays <a class="self" href="#muons" aria-label="link to this section">#</a></h2>
 <p>Official samples DisplacedMuons_Pt-{2To10,10To30,30To100}<wbr>_Dxy-0To3000-gun with 200 pileup collisions, for |eta| below 2.4. They were not used for training. Half of the muons helped to choose between versions of the DNNs, the tables show only the other half.</p>
