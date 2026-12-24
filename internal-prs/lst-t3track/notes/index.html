@@ -197,8 +197,32 @@ small,.note{color:var(--dim);font-size:.85rem}
 </ul>
 
 <h2 id="ageing">6. Aging and dead modules <a class="self" href="#ageing" aria-label="link to this section">#</a></h2>
-<h3 id="charge">Less collected charge</h3>
-<p>With aging the sensors collect less charge. Here the charge in the outer tracker is lowered by 10 to 40%, and the thresholds stay as in the simulation. Strips that fall below the threshold are removed before the clustering, so clusters become narrower, break in two or disappear. The clusterizer, LST, mkFit and the final fit then run on the result. How often this happens comes from the digitizer of the simulation, run on the same hits with less charge, for each sensor type, slope and width. With 20% less charge 40% of the 2S clusters with 7 to 10 strips break in two, and 18% of the 2S clusters with two strips lose one of them. Nothing is trained again. The events are 310 ttbar and 500 QCD, which were also used to choose the cuts.</p>
+<h3 id="charge">Less collected charge after 3000 and 4000 fb⁻¹</h3>
+<p>With aging the sensors collect less charge. Strips that fall below the threshold are removed before the clustering, so clusters become narrower, break in two or disappear. The clusterizer, LST, mkFit and the final fit then run on the result. How often this happens comes from the digitizer of the simulation, run on the same hits with less charge and the same thresholds, for each sensor type, slope and width. Nothing is trained again. The events are 310 ttbar and 500 QCD, which were also used to choose the cuts.</p>
+<p>The loss of each outer tracker module follows its expected fluence. Fluence and signal are read off Figures 4 and 18 of <a href="https://doi.org/10.1088/1748-0221/16/11/P11028">2021 JINST 16 P11028</a>, for 290 µm sensors at 600 V. The signal before irradiation is not in that figure. It is the line through its two lowest points continued to zero. This gives 24% less signal at 4.6 × 10¹⁴ n<sub>eq</sub>/cm², as measured for an irradiated 2S module in a <a href="https://arxiv.org/abs/2404.08794">beam test</a>.</p>
+<figure class="tab"><figcaption>Average loss of charge in the barrel layers [%].</figcaption><div class="scroll" tabindex="0"><table><thead><tr><th></th><th>1 (PS)</th><th>2 (PS)</th><th>3 (PS)</th><th>4 (2S)</th><th>5 (2S)</th><th>6 (2S)</th></tr></thead><tbody>
+<tr><th scope="row">3000 fb⁻¹</th><td>37</td><td>24</td><td>17</td><td>11</td><td>9</td><td>7</td></tr>
+<tr><th scope="row">4000 fb⁻¹</th><td>46</td><td>31</td><td>21</td><td>17</td><td>11</td><td>9</td></tr>
+</tbody></table></div></figure>
+<figure class="tab"><figcaption><span class="tag lst">LST output</span> and <span class="tag gen">hltGeneralTracks</span> with this loss, release and this PR [%], gain in points.</figcaption><div class="scroll" tabindex="0"><table><thead><tr><th></th><th colspan="2"><span class="tag lst">LST output</span>, fake rate</th><th colspan="2"><span class="tag gen">hltGeneralTracks</span>, fake rate</th><th colspan="2"><span class="tag gen">hltGeneralTracks</span>, efficiency, prompt</th><th colspan="3"><span class="tag gen">hltGeneralTracks</span>, efficiency, r 2.5 to 60 cm</th></tr><tr><th></th><th>release</th><th>this PR</th><th>release</th><th>this PR</th><th>release</th><th>this PR</th><th>release</th><th>this PR</th><th>gain</th></tr></thead><tbody>
+<tr class="grp"><th colspan="99">ttbar</th></tr>
+<tr><th scope="row">as simulated</th><td>1.74</td><td>2.34</td><td>0.87</td><td>1.09</td><td>91.74</td><td>91.89</td><td>71.88</td><td>78.30</td><td>+6.42&nbsp;±&nbsp;0.50</td></tr>
+<tr><th scope="row">3000 fb⁻¹</th><td>1.77</td><td>2.50</td><td>0.88</td><td>1.16</td><td>91.42</td><td>91.72</td><td>71.19</td><td>77.70</td><td>+6.51&nbsp;±&nbsp;0.49</td></tr>
+<tr><th scope="row">4000 fb⁻¹</th><td>1.77</td><td>2.56</td><td>0.88</td><td>1.19</td><td>91.18</td><td>91.52</td><td>70.75</td><td>76.96</td><td>+6.21&nbsp;±&nbsp;0.49</td></tr>
+<tr class="grp"><th colspan="99">QCD</th></tr>
+<tr><th scope="row">as simulated</th><td>2.76</td><td>3.10</td><td>1.06</td><td>1.29</td><td>90.16</td><td>90.59</td><td>65.59</td><td>71.91</td><td>+6.32&nbsp;±&nbsp;0.27</td></tr>
+<tr><th scope="row">3000 fb⁻¹</th><td>2.79</td><td>3.27</td><td>1.08</td><td>1.37</td><td>89.60</td><td>90.06</td><td>64.64</td><td>70.52</td><td>+5.88&nbsp;±&nbsp;0.27</td></tr>
+<tr><th scope="row">4000 fb⁻¹</th><td>2.81</td><td>3.35</td><td>1.09</td><td>1.40</td><td>89.21</td><td>89.83</td><td>63.71</td><td>69.84</td><td>+6.14&nbsp;±&nbsp;0.27</td></tr>
+</tbody></table></div></figure>
+<ul>
+<li><b>Efficiency.</b> From 2.5 to 60 cm the release and the PR lose about the same, 1.1 and 1.3 points in ttbar and 1.9 and 2.1 in QCD after 4000 fb⁻¹. From 30 to 60 cm the PR loses more, <span class="n">3.8 ± 1.0</span> points in ttbar and <span class="n">2.3 ± 0.5</span> in QCD against <span class="n">1.0 ± 0.9</span> and <span class="n">0.8 ± 0.4</span> in the release. It stays 11.9 and 10.1 points above the release there.</li>
+<li><b>Fakes.</b> In ttbar the PR has 1.2 more fakes per event after 3000 fb⁻¹ and 1.7 after 4000 fb⁻¹, the release 0.2 and 0.1. In QCD it is 1.5 and 2.0 against 0.4 and 0.5.</li>
+<li><b>Cluster widths.</b> If the T3 DNN reads every cluster as one strip, ttbar has 6.6 more fakes per event. After 3000 fb⁻¹ the difference is 6.3 and after 4000 fb⁻¹ 5.8, so most of what the widths bring is left. With only the PS widths set to one strip it is 4.3, with only the 2S widths 1.5. The efficiency is the same in all these tests.</li>
+<li><b>Not in this test</b> are more noise, other charge sharing and aging of the pixel detector.</li>
+</ul>
+
+<h3 id="uniform">The same loss in all layers</h3>
+<p>This test shows where the tracking starts to suffer. All outer tracker layers lose 10 to 40% of their charge. For the 2S modules 40% is far more than expected. With 20% less charge 40% of the 2S clusters with 7 to 10 strips break in two, and 18% of the 2S clusters with two strips lose one of them. Setup and events are the same as above.</p>
 <figure class="tab"><figcaption><span class="tag lst">LST output</span> and <span class="tag gen">hltGeneralTracks</span> with less collected charge, release and this PR [%], gain in points.</figcaption><div class="scroll" tabindex="0"><table><thead><tr><th></th><th colspan="2"><span class="tag lst">LST output</span>, fake rate</th><th colspan="2"><span class="tag gen">hltGeneralTracks</span>, fake rate</th><th colspan="2"><span class="tag gen">hltGeneralTracks</span>, efficiency, prompt</th><th colspan="3"><span class="tag gen">hltGeneralTracks</span>, efficiency, r 2.5 to 60 cm</th></tr><tr><th></th><th>release</th><th>this PR</th><th>release</th><th>this PR</th><th>release</th><th>this PR</th><th>release</th><th>this PR</th><th>gain</th></tr></thead><tbody>
 <tr class="grp"><th colspan="99">ttbar</th></tr>
 <tr><th scope="row">as simulated</th><td>1.74</td><td>2.34</td><td>0.87</td><td>1.09</td><td>91.74</td><td>91.89</td><td>71.88</td><td>78.30</td><td>+6.42&nbsp;±&nbsp;0.50</td></tr>
@@ -218,8 +242,7 @@ small,.note{color:var(--dim);font-size:.85rem}
 <li><b>Efficiency.</b> The gain from 2.5 to 60 cm stays at all points. From 30 to 60 cm it gets smaller, from 14.7 to 10.7 points in ttbar and from 11.6 to 7.7 in QCD with 40% less charge. In no region of pT, |eta| and radius is the PR below the release by more than two errors.</li>
 <li><b>Fakes.</b> They rise faster than in the release. In ttbar the PR has 4.7 more fakes per event than the release as simulated, 5.8 with 20% less charge and 6.8 with 40%. In QCD it is 5.0, 6.4 and 7.4. Most of the added ones are at |eta| below 1.6 and pT below 2 GeV.</li>
 <li><b>Cause.</b> Up to 20% most of the rise comes from the changed hits. It is there also if the T3 DNN reads all widths as one strip. At 30 and 40% the DNN also separates real and fake T3s less well, because fewer clusters are wide.</li>
-<li><b>What to compare with.</b> In a <a href="https://arxiv.org/abs/2205.00961">beam test</a> of a 2S module the signal was about a quarter lower after the fluence that is expected for most 2S modules at the end of the HL-LHC. The innermost PS modules get more.</li>
-<li><b>Not in this test</b> are more noise, other charge sharing, a loss that depends on the module, and aging of the pixel detector.</li>
+<li><b>Lost clusters and not additional ones.</b> With 40% less charge the pieces of broken clusters would add 8% to the clusters of a ttbar event. If only these are added, the efficiency from 2.5 to 60 cm stays the same, <span class="n">72.15%</span> in the release and <span class="n">78.27%</span> in this PR. If clusters are only lost or made narrower, it falls to <span class="n">62.60%</span> and <span class="n">70.69%</span>, about as much as with both. Most of the tracks lost this way have a layer that no longer has a cluster on both sensors.</li>
 </ul>
 
 <h3 id="widths">Only the cluster widths changed</h3>
