@@ -139,8 +139,8 @@ small,.note{color:var(--dim);font-size:.85rem}
 <h2 id="selection">3. How a T3 becomes a track candidate <a class="self" href="#selection" aria-label="link to this section">#</a></h2>
 <p>The T3 DNN gives every T3 three scores that add up to 1, a fake, a prompt and a displaced score. LST uses them for two separate decisions.</p>
 <ul>
-<li><b>Is the T3 built?</b> It is dropped only if the DNN is almost sure that it is fake, which means a fake score very close to 1. The limit depends on pT and |eta|. This cut is loose on purpose, because T5s, T4s and pT3s are built from these T3s. The release keeps a T3 if its prompt score or its displaced score is high enough</li>
-<li><b>Does a T3 that is left over become a track candidate?</b> Its displaced score has to be more than 0.55 times its fake score. This is the stricter cut, and it does not change which T3s the T5s, T4s and pT3s are built from</li>
+<li><b>Is the T3 built?</b> Its fake score has to be below <span class="n">0.99972</span> to <span class="n">0.99995</span> for pT below 5 GeV and below <span class="n">0.99347</span> to <span class="n">0.99989</span> above, depending on |eta|. In the code this is a lower limit on the sum of the prompt and the displaced score. The limit is set in each bin so that about as many fake T3s pass as in the release. T5s, T4s and pT3s are built from these T3s. The release keeps a T3 if its prompt score is above <span class="n">0.03</span> to <span class="n">0.54</span> or its displaced score above <span class="n">0.01</span> to <span class="n">0.20</span>. All values are on the slide "T3 DNN: all cut values" of the <a href="../slides/LST-HLT-T3Tracks.pdf">slides</a></li>
+<li><b>Does a T3 that is left over become a track candidate?</b> Its displaced score has to be more than 0.55 times its fake score. It does not change which T3s the T5s, T4s and pT3s are built from</li>
 </ul>
 <p>In full, a T3 becomes a track candidate if</p>
 <ol>
