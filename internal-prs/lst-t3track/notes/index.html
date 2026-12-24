@@ -136,18 +136,23 @@ small,.note{color:var(--dim);font-size:.85rem}
 <div class="pair"><figure class="plot lst"><figcaption><span class="tag lst">LST output</span> Duplicate rate against eta, ttbar.<br><a href="../hlt_ttbar/plots_hlt.html">MTV page</a> | <a href="../hlt_ttbar/plots_hlt_hltInitialStepTrajectorySeedsLST/dupandfakePtEtaPhi.png">same quantity in MTV</a></figcaption><a href="plots/ttbar_lst_duplrate_etacoarsezoom.png"><img src="plots/ttbar_lst_duplrate_etacoarsezoom.png" alt="LST output, Duplicate rate against eta, ttbar." width="800" height="800" loading="lazy"></a></figure><figure class="plot gen"><figcaption><span class="tag gen">hltGeneralTracks</span> Duplicate rate against eta, ttbar.<br><a href="../hlt_ttbar/plots_hlt.html">MTV page</a> | <a href="../hlt_ttbar/plots_hlt_hltGeneral/dupandfakePtEtaPhi.png">same quantity in MTV</a></figcaption><a href="plots/ttbar_general_duplrate_etacoarsezoom.png"><img src="plots/ttbar_general_duplrate_etacoarsezoom.png" alt="hltGeneralTracks, Duplicate rate against eta, ttbar." width="800" height="800" loading="lazy"></a></figure></div>
 
 <h2 id="selection">3. How a T3 becomes a track candidate <a class="self" href="#selection" aria-label="link to this section">#</a></h2>
-<p>D, F and P are the displaced, fake and prompt scores of the T3 DNN. A T3 becomes a track candidate if</p>
+<p>The T3 DNN gives every T3 three scores that add up to 1, a fake, a prompt and a displaced score. LST uses them for two separate decisions.</p>
+<ul>
+<li><b>Is the T3 built?</b> It is dropped only if the DNN is almost sure that it is fake, which means a fake score very close to 1. The limit depends on pT and |eta|. This cut is loose on purpose, because T5s, T4s and pT3s are built from these T3s. The release keeps a T3 if its prompt score or its displaced score is high enough</li>
+<li><b>Does a T3 that is left over become a track candidate?</b> Its displaced score has to be more than 0.55 times its fake score. This is the stricter cut, and it does not change which T3s the T5s, T4s and pT3s are built from</li>
+</ul>
+<p>In full, a T3 becomes a track candidate if</p>
 <ol>
 <li>it starts in the barrel</li>
 <li>it is not part of a pT5, T5 or pT3, also when that one was removed as a duplicate. This is the rule that T4s already have</li>
 <li>its pT is above the pT cut of LST, which is 0.8 GeV in the HLT</li>
-<li>D/F is above 0.55</li>
+<li>its displaced score is more than 0.55 times its fake score</li>
 <li>it shares at most one hit with the other candidates</li>
-<li>it has the highest D/F of the T3s that share a mini-doublet with it</li>
+<li>no other T3 that shares a mini-doublet with it has a higher ratio of the displaced to the fake score</li>
 <li>it does not continue the pixel track of a pT3 or pLS candidate. A particle that scatters leaves a pixel track that ends and a T3 farther out</li>
 </ol>
 <p>The cut of 0.55 was chosen on other events, so that the fake rate of hltGeneralTracks is about 0.2 points above the release. It has to be chosen again after every training. After LST nothing changes. mkFit extends the T3 candidates, and the final track selection is the one of the release. Workflows that turn the LST candidates directly into tracks do not use the T3 candidates.</p>
-<p><b>T3 DNN.</b> There is one T3 DNN. It decides which T3s are built, with one cut on P + D, and which of them become track candidates. It has 14 new inputs:</p>
+<p><b>T3 DNN.</b> The same T3 DNN is used for both decisions. It has 14 new inputs:</p>
 <ul>
 <li>for each of the three mini-doublets, how well its direction agrees with the circle of the T3. Any three hits lie on some circle, so the circle alone does not tell a real T3 from three random hits. In a real T3 the mini-doublets also point along that circle</li>
 <li>the distance of the middle mini-doublet from the r-z line through the other two</li>
@@ -155,7 +160,7 @@ small,.note{color:var(--dim);font-size:.85rem}
 <li>dxy of the circle</li>
 <li>the widths of the six clusters, in strips and at most 8. Fake T3s have wide clusters more often than true ones</li>
 </ul>
-<p><b>Training.</b> 500 ttbar and 500 QCD events with 200 pileup collisions. T3s that no candidate uses count 30 times more, because the cut on D/F is only applied to them. True displaced T3s above 5 GeV are rare and count at least 3% of the fakes in their bin of pT and dxy. The T5 and T4 DNNs read the T3 scores and are retrained after it. The recipe is in <span class="n">analysis/DNN/README.md</span>.</p>
+<p><b>Training.</b> 500 ttbar and 500 QCD events with 200 pileup collisions. T3s that no candidate uses count 30 times more, because the cut for track candidates is only applied to them. True displaced T3s above 5 GeV are rare and count at least 3% of the fakes in their bin of pT and dxy. The T5 and T4 DNNs read the T3 scores and are retrained after it. The recipe is in <span class="n">analysis/DNN/README.md</span>.</p>
 
 <h2 id="muons">4. Displaced muons <a class="self" href="#muons" aria-label="link to this section">#</a></h2>
 <p>Official samples DisplacedMuons_Pt-{2To10,10To30,30To100}<wbr>_Dxy-0To3000-gun with 200 pileup collisions, for |eta| below 2.4. They were not used for training. Half of the muons helped to choose between versions of the DNNs, the tables show only the other half.</p>
