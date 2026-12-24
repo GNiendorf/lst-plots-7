@@ -189,8 +189,33 @@ small,.note{color:var(--dim);font-size:.85rem}
 </ul>
 
 <h2 id="ageing">6. Aging and dead modules <a class="self" href="#ageing" aria-label="link to this section">#</a></h2>
-<h3 id="widths">Changed cluster widths</h3>
-<p>With aging, clusters can lose strips and split. The six cluster widths are inputs of the T3 DNN, so this test changes the widths that LST reads and trains nothing again. The HLT setup is the one of section 2. The events are others, 310 ttbar and 500 QCD, which were also used to choose the cuts.</p>
+<h3 id="charge">Less collected charge</h3>
+<p>With aging the sensors collect less charge. Here the charge in the outer tracker is lowered by 10 to 40%, and the thresholds stay as in the simulation. Strips that fall below the threshold are removed before the clustering, so clusters become narrower, break in two or disappear. The clusterizer, LST, mkFit and the final fit then run on the result. How often this happens comes from the digitizer of the simulation, run on the same hits with less charge, for each sensor type, slope and width. With 20% less charge 40% of the 2S clusters with 7 to 10 strips break in two, and 18% of the 2S clusters with two strips lose one of them. Nothing is trained again. The events are 310 ttbar and 500 QCD, which were also used to choose the cuts.</p>
+<figure class="tab"><figcaption><span class="tag lst">LST output</span> and <span class="tag gen">hltGeneralTracks</span> with less collected charge, release and this PR [%], gain in points.</figcaption><div class="scroll" tabindex="0"><table><thead><tr><th></th><th colspan="2"><span class="tag lst">LST output</span>, fake rate</th><th colspan="2"><span class="tag gen">hltGeneralTracks</span>, fake rate</th><th colspan="2"><span class="tag gen">hltGeneralTracks</span>, efficiency, prompt</th><th colspan="3"><span class="tag gen">hltGeneralTracks</span>, efficiency, r 2.5 to 60 cm</th></tr><tr><th></th><th>release</th><th>this PR</th><th>release</th><th>this PR</th><th>release</th><th>this PR</th><th>release</th><th>this PR</th><th>gain</th></tr></thead><tbody>
+<tr class="grp"><th colspan="99">ttbar</th></tr>
+<tr><th scope="row">as simulated</th><td>1.74</td><td>2.34</td><td>0.87</td><td>1.09</td><td>91.74</td><td>91.89</td><td>71.88</td><td>78.30</td><td>+6.42&nbsp;±&nbsp;0.50</td></tr>
+<tr><th scope="row">10% less charge</th><td>1.76</td><td>2.41</td><td>0.88</td><td>1.13</td><td>91.67</td><td>91.90</td><td>71.04</td><td>77.58</td><td>+6.54&nbsp;±&nbsp;0.50</td></tr>
+<tr><th scope="row">20% less charge</th><td>1.78</td><td>2.49</td><td>0.89</td><td>1.17</td><td>91.55</td><td>91.80</td><td>70.30</td><td>76.66</td><td>+6.36&nbsp;±&nbsp;0.51</td></tr>
+<tr><th scope="row">30% less charge</th><td>1.78</td><td>2.57</td><td>0.89</td><td>1.20</td><td>91.33</td><td>91.71</td><td>68.27</td><td>74.45</td><td>+6.18&nbsp;±&nbsp;0.51</td></tr>
+<tr><th scope="row">40% less charge</th><td>1.75</td><td>2.59</td><td>0.88</td><td>1.22</td><td>90.92</td><td>91.48</td><td>62.96</td><td>70.72</td><td>+7.76&nbsp;±&nbsp;0.56</td></tr>
+<tr class="grp"><th colspan="99">QCD</th></tr>
+<tr><th scope="row">as simulated</th><td>2.76</td><td>3.10</td><td>1.06</td><td>1.29</td><td>90.16</td><td>90.59</td><td>65.59</td><td>71.91</td><td>+6.32&nbsp;±&nbsp;0.27</td></tr>
+<tr><th scope="row">10% less charge</th><td>2.76</td><td>3.20</td><td>1.07</td><td>1.33</td><td>89.91</td><td>90.40</td><td>64.38</td><td>70.71</td><td>+6.33&nbsp;±&nbsp;0.28</td></tr>
+<tr><th scope="row">20% less charge</th><td>2.79</td><td>3.30</td><td>1.08</td><td>1.38</td><td>89.57</td><td>90.13</td><td>63.03</td><td>68.96</td><td>+5.93&nbsp;±&nbsp;0.27</td></tr>
+<tr><th scope="row">30% less charge</th><td>2.79</td><td>3.40</td><td>1.08</td><td>1.41</td><td>88.88</td><td>89.52</td><td>60.04</td><td>66.04</td><td>+6.00&nbsp;±&nbsp;0.28</td></tr>
+<tr><th scope="row">40% less charge</th><td>2.76</td><td>3.44</td><td>1.08</td><td>1.43</td><td>87.51</td><td>88.32</td><td>53.66</td><td>60.18</td><td>+6.52&nbsp;±&nbsp;0.28</td></tr>
+</tbody></table></div></figure>
+<div class="pair"><figure class="plot gen"><figcaption><span class="tag gen">hltGeneralTracks</span> Fake rate in ttbar against the loss of charge. Release in black, this PR in blue.</figcaption><a href="plots/aging_general_fakerate.png"><img src="plots/aging_general_fakerate.png" alt="hltGeneralTracks, fake rate in ttbar against the loss of charge." width="800" height="800" loading="lazy"></a></figure><figure class="plot gen"><figcaption><span class="tag gen">hltGeneralTracks</span> Efficiency in ttbar for r of 2.5 to 60 cm against the loss of charge. Release in black, this PR in blue.</figcaption><a href="plots/aging_general_eff.png"><img src="plots/aging_general_eff.png" alt="hltGeneralTracks, efficiency in ttbar for r of 2.5 to 60 cm against the loss of charge." width="800" height="800" loading="lazy"></a></figure></div>
+<ul>
+<li><b>Efficiency.</b> The gain from 2.5 to 60 cm stays at all points. From 30 to 60 cm it gets smaller, from 14.7 to 10.7 points in ttbar and from 11.6 to 7.7 in QCD with 40% less charge. In no region of pT, |eta| and radius is the PR below the release by more than two errors.</li>
+<li><b>Fakes.</b> They rise faster than in the release. In ttbar the PR has 4.7 more fakes per event than the release as simulated, 5.8 with 20% less charge and 6.8 with 40%. In QCD it is 5.0, 6.4 and 7.4. Most of the added ones are at |eta| below 1.6 and pT below 2 GeV.</li>
+<li><b>Cause.</b> Up to 20% most of the rise comes from the changed hits. It is there also if the T3 DNN reads all widths as one strip. At 30 and 40% the DNN also separates real and fake T3s less well, because fewer clusters are wide.</li>
+<li><b>What to compare with.</b> In a <a href="https://arxiv.org/abs/2205.00961">beam test</a> of a 2S module the signal was about a quarter lower after the fluence that is expected for most 2S modules at the end of the HL-LHC. The innermost PS modules get more.</li>
+<li><b>Not in this test</b> are more noise, other charge sharing, a loss that depends on the module, and aging of the pixel detector.</li>
+</ul>
+
+<h3 id="widths">Only the cluster widths changed</h3>
+<p>This test shows how much the T3 DNN depends on its six cluster widths. It changes only the widths that LST reads, the hits stay the same, and nothing is trained again. The HLT setup is the one of section 2. The events are others, 310 ttbar and 500 QCD, which were also used to choose the cuts.</p>
 <figure class="tab"><figcaption><span class="tag gen">hltGeneralTracks</span> and <span class="tag lst">LST output</span> with changed cluster widths.</figcaption><div class="scroll" tabindex="0"><table><thead><tr><th></th><th colspan="2"><span class="tag lst">LST output</span>, fake rate [%]</th><th colspan="2"><span class="tag gen">hltGeneralTracks</span>, fake rate [%]</th><th colspan="2"><span class="tag gen">hltGeneralTracks</span>, efficiency, r 2.5 to 60 cm [%]</th></tr><tr><th></th><th>ttbar</th><th>QCD</th><th>ttbar</th><th>QCD</th><th>ttbar</th><th>QCD</th></tr></thead><tbody>
 <tr><th scope="row">release</th><td>1.74</td><td>2.75</td><td>0.87</td><td>1.06</td><td>71.82</td><td>65.60</td></tr>
 <tr><th scope="row">this PR, widths as simulated</th><td>2.34</td><td>3.10</td><td>1.09</td><td>1.29</td><td>78.36</td><td>71.88</td></tr>
@@ -201,9 +226,8 @@ small,.note{color:var(--dim);font-size:.85rem}
 </tbody></table></div></figure>
 <ul>
 <li><b>Narrower clusters</b> cost no prompt efficiency and none from 2.5 to 60 cm beyond the errors of 0.2 points. From 30 to 60 cm up to 1.6 ± 0.7 points are lost if every cluster is narrower. The fake rate rises.</li>
-<li><b>Compared with version 4.</b> Its DNNs do not read the widths, and it has fake rates of 1.10% (ttbar) and 1.28% (QCD) in <span class="tag gen">hltGeneralTracks</span> on these events, the same as this version with the widths as simulated. If many strips are lost, this version has more fakes in <span class="tag gen">hltGeneralTracks</span> than version 4. In <span class="tag lst">LST output</span> it stays below version 4, which has 3.92 and 4.66%.</li>
 <li><b>Wider clusters</b> cost efficiency, 3.4 points in ttbar and 2.4 in QCD, and bring the fake rate almost to the release.</li>
-<li><b>Not in this test</b> are clusters that are lost, the second piece of a split cluster as an extra hit, and shifted positions. A loss of 30% is a stress test and not a prediction. If the simulation of the widths changes, the T3 DNN can be trained again.</li>
+<li>If the simulation of the widths changes, the T3 DNN can be trained again.</li>
 </ul>
 
 <h3 id="dead">Dead modules</h3>
