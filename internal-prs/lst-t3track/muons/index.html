@@ -1,0 +1,85 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>LST: triplets as track candidates, T3 DNN trained with and without displaced muons</title>
+<style>body{font-family:sans-serif;max-width:1660px;margin:24px auto;padding:0 16px;line-height:1.45}table{border-collapse:collapse;margin:12px 0}th,td{border:1px solid #ccc;padding:4px 10px;text-align:right}tbody th{text-align:left;font-weight:400}thead th{background:#f3f3f3}tr.g th{background:#e9ebee;font-weight:700}</style></head><body>
+<h2>T3 DNN trained with and without displaced muons</h2>
+<p>Phase-2 HLT, GPU menu, 200 pileup. CMSSW_20_1_X_2026-12-22-1100 in black, this PR with a T3 DNN trained without the displaced muons in blue ("trained without muons"), this PR in red. Everything else in the training of the T3 DNN is equal, and the T5 and T4 DNNs are trained again after it in both cases. A leftover T3 becomes a track candidate in both if its displaced score is more than 0.55 times its fake score. Definitions, samples and the training are in the <a href="../notes/index.html#t3dnn">notes</a>.</p>
+<p>The muons in the training double the efficiency for displaced muons from 2.5 to 60 cm, 27.0 instead of 13.5%. For displaced Higgs decays, ttbar and QCD the efficiency from 2.5 to 60 cm changes by less than one point. The price is more fakes above 10 GeV, 0.47 instead of 0.25 per event in ttbar and 2.57 instead of 2.35 in QCD. The fake rate of all tracks also differs a little, 1.10 instead of 1.08% in ttbar and 1.28 instead of 1.24% in QCD. This is one training with and one without the muons.</p>
+<table><thead><tr><th>hltGeneralTracks</th><th>release</th><th>this PR, trained without muons</th><th>this PR</th><th>change from the muons</th></tr></thead><tbody>
+<tr class="g"><th colspan="5">ttbar</th></tr>
+<tr><th scope="row">efficiency, prompt (r below 2.5 cm) [%]</th><td>91.41</td><td>91.77</td><td>91.78</td><td>+0.00 ± 0.02</td></tr>
+<tr><th scope="row">efficiency, r 2.5 to 10 cm [%]</th><td>76.33</td><td>80.26</td><td>80.10</td><td>−0.16 ± 0.19</td></tr>
+<tr><th scope="row">efficiency, r 10 to 30 cm [%]</th><td>73.38</td><td>80.72</td><td>81.04</td><td>+0.32 ± 0.29</td></tr>
+<tr><th scope="row">efficiency, r 30 to 60 cm [%]</th><td>53.01</td><td>67.21</td><td>68.94</td><td>+1.73 ± 0.72</td></tr>
+<tr><th scope="row">fake rate [%]</th><td>0.87</td><td>1.08</td><td>1.10</td><td>+0.02</td></tr>
+<tr><th scope="row">duplicate rate [%]</th><td>1.02</td><td>1.14</td><td>1.14</td><td>+0.00</td></tr>
+<tr><th scope="row">fakes above 10 GeV per event</th><td>0.13</td><td>0.25</td><td>0.47</td><td>+0.22 ± 0.02</td></tr>
+<tr class="g"><th colspan="5">QCD</th></tr>
+<tr><th scope="row">efficiency, prompt (r below 2.5 cm) [%]</th><td>90.37</td><td>90.99</td><td>90.96</td><td>−0.04 ± 0.04</td></tr>
+<tr><th scope="row">efficiency, r 2.5 to 10 cm [%]</th><td>77.77</td><td>82.41</td><td>82.44</td><td>+0.03 ± 0.20</td></tr>
+<tr><th scope="row">efficiency, r 10 to 30 cm [%]</th><td>72.08</td><td>78.37</td><td>78.27</td><td>−0.10 ± 0.20</td></tr>
+<tr><th scope="row">efficiency, r 30 to 60 cm [%]</th><td>43.58</td><td>54.88</td><td>54.71</td><td>−0.18 ± 0.38</td></tr>
+<tr><th scope="row">fake rate [%]</th><td>1.05</td><td>1.24</td><td>1.28</td><td>+0.04</td></tr>
+<tr><th scope="row">duplicate rate [%]</th><td>1.00</td><td>1.12</td><td>1.13</td><td>+0.00</td></tr>
+<tr><th scope="row">fakes above 10 GeV per event</th><td>1.99</td><td>2.35</td><td>2.57</td><td>+0.21 ± 0.05</td></tr>
+<tr class="g"><th colspan="5">displaced muons</th></tr>
+<tr><th scope="row">efficiency, r 2.5 to 10 cm [%]</th><td>50.7</td><td>64.0</td><td>77.3</td><td>+13.3 ± 4.6</td></tr>
+<tr><th scope="row">efficiency, r 10 to 30 cm [%]</th><td>8.3</td><td>24.3</td><td>46.7</td><td>+22.4 ± 2.1</td></tr>
+<tr><th scope="row">efficiency, r 30 to 60 cm [%]</th><td>1.7</td><td>4.9</td><td>14.0</td><td>+9.1 ± 0.9</td></tr>
+<tr><th scope="row">efficiency, r 2.5 to 60 cm [%]</th><td>5.9</td><td>13.5</td><td>27.0</td><td>+13.5 ± 0.9</td></tr>
+<tr class="g"><th colspan="5">displaced H → SS → 4b</th></tr>
+<tr><th scope="row">efficiency, r 2.5 to 60 cm [%]</th><td>66.1</td><td>76.6</td><td>77.5</td><td>+0.9 ± 0.2</td></tr>
+</tbody></table>
+<h3>ttbar, hltGeneralTracks</h3>
+<p><a href="../plots/v6/nomu_ttbar/general_eff_vxycoarse.png"><img src="../plots/v6/nomu_ttbar/general_eff_vxycoarse.png" width="400" height="400" loading="lazy" alt="ttbar general eff_vxycoarse"></a>
+<a href="../plots/v6/nomu_ttbar/general_eff_dxycoarse.png"><img src="../plots/v6/nomu_ttbar/general_eff_dxycoarse.png" width="400" height="400" loading="lazy" alt="ttbar general eff_dxycoarse"></a>
+<a href="../plots/v6/nomu_ttbar/general_eff_ptzoom.png"><img src="../plots/v6/nomu_ttbar/general_eff_ptzoom.png" width="400" height="400" loading="lazy" alt="ttbar general eff_ptzoom"></a>
+<a href="../plots/v6/nomu_ttbar/general_eff_etacoarsezoom.png"><img src="../plots/v6/nomu_ttbar/general_eff_etacoarsezoom.png" width="400" height="400" loading="lazy" alt="ttbar general eff_etacoarsezoom"></a>
+<a href="../plots/v6/nomu_ttbar/general_fakerate_ptzoom.png"><img src="../plots/v6/nomu_ttbar/general_fakerate_ptzoom.png" width="400" height="400" loading="lazy" alt="ttbar general fakerate_ptzoom"></a>
+<a href="../plots/v6/nomu_ttbar/general_fakerate_etacoarsezoom.png"><img src="../plots/v6/nomu_ttbar/general_fakerate_etacoarsezoom.png" width="400" height="400" loading="lazy" alt="ttbar general fakerate_etacoarsezoom"></a>
+<a href="../plots/v6/nomu_ttbar/general_duplrate_ptzoom.png"><img src="../plots/v6/nomu_ttbar/general_duplrate_ptzoom.png" width="400" height="400" loading="lazy" alt="ttbar general duplrate_ptzoom"></a>
+<a href="../plots/v6/nomu_ttbar/general_duplrate_etacoarsezoom.png"><img src="../plots/v6/nomu_ttbar/general_duplrate_etacoarsezoom.png" width="400" height="400" loading="lazy" alt="ttbar general duplrate_etacoarsezoom"></a></p>
+<h3>ttbar, LST output</h3>
+<p><a href="../plots/v6/nomu_ttbar/lst_eff_vxycoarse.png"><img src="../plots/v6/nomu_ttbar/lst_eff_vxycoarse.png" width="400" height="400" loading="lazy" alt="ttbar lst eff_vxycoarse"></a>
+<a href="../plots/v6/nomu_ttbar/lst_eff_dxycoarse.png"><img src="../plots/v6/nomu_ttbar/lst_eff_dxycoarse.png" width="400" height="400" loading="lazy" alt="ttbar lst eff_dxycoarse"></a>
+<a href="../plots/v6/nomu_ttbar/lst_eff_ptzoom.png"><img src="../plots/v6/nomu_ttbar/lst_eff_ptzoom.png" width="400" height="400" loading="lazy" alt="ttbar lst eff_ptzoom"></a>
+<a href="../plots/v6/nomu_ttbar/lst_eff_etacoarsezoom.png"><img src="../plots/v6/nomu_ttbar/lst_eff_etacoarsezoom.png" width="400" height="400" loading="lazy" alt="ttbar lst eff_etacoarsezoom"></a>
+<a href="../plots/v6/nomu_ttbar/lst_fakerate_ptzoom.png"><img src="../plots/v6/nomu_ttbar/lst_fakerate_ptzoom.png" width="400" height="400" loading="lazy" alt="ttbar lst fakerate_ptzoom"></a>
+<a href="../plots/v6/nomu_ttbar/lst_fakerate_etacoarsezoom.png"><img src="../plots/v6/nomu_ttbar/lst_fakerate_etacoarsezoom.png" width="400" height="400" loading="lazy" alt="ttbar lst fakerate_etacoarsezoom"></a>
+<a href="../plots/v6/nomu_ttbar/lst_duplrate_ptzoom.png"><img src="../plots/v6/nomu_ttbar/lst_duplrate_ptzoom.png" width="400" height="400" loading="lazy" alt="ttbar lst duplrate_ptzoom"></a>
+<a href="../plots/v6/nomu_ttbar/lst_duplrate_etacoarsezoom.png"><img src="../plots/v6/nomu_ttbar/lst_duplrate_etacoarsezoom.png" width="400" height="400" loading="lazy" alt="ttbar lst duplrate_etacoarsezoom"></a></p>
+<h3>QCD, hltGeneralTracks</h3>
+<p><a href="../plots/v6/nomu_qcd/general_eff_vxycoarse.png"><img src="../plots/v6/nomu_qcd/general_eff_vxycoarse.png" width="400" height="400" loading="lazy" alt="qcd general eff_vxycoarse"></a>
+<a href="../plots/v6/nomu_qcd/general_eff_dxycoarse.png"><img src="../plots/v6/nomu_qcd/general_eff_dxycoarse.png" width="400" height="400" loading="lazy" alt="qcd general eff_dxycoarse"></a>
+<a href="../plots/v6/nomu_qcd/general_eff_ptzoom.png"><img src="../plots/v6/nomu_qcd/general_eff_ptzoom.png" width="400" height="400" loading="lazy" alt="qcd general eff_ptzoom"></a>
+<a href="../plots/v6/nomu_qcd/general_eff_etacoarsezoom.png"><img src="../plots/v6/nomu_qcd/general_eff_etacoarsezoom.png" width="400" height="400" loading="lazy" alt="qcd general eff_etacoarsezoom"></a>
+<a href="../plots/v6/nomu_qcd/general_fakerate_ptzoom.png"><img src="../plots/v6/nomu_qcd/general_fakerate_ptzoom.png" width="400" height="400" loading="lazy" alt="qcd general fakerate_ptzoom"></a>
+<a href="../plots/v6/nomu_qcd/general_fakerate_etacoarsezoom.png"><img src="../plots/v6/nomu_qcd/general_fakerate_etacoarsezoom.png" width="400" height="400" loading="lazy" alt="qcd general fakerate_etacoarsezoom"></a>
+<a href="../plots/v6/nomu_qcd/general_duplrate_ptzoom.png"><img src="../plots/v6/nomu_qcd/general_duplrate_ptzoom.png" width="400" height="400" loading="lazy" alt="qcd general duplrate_ptzoom"></a>
+<a href="../plots/v6/nomu_qcd/general_duplrate_etacoarsezoom.png"><img src="../plots/v6/nomu_qcd/general_duplrate_etacoarsezoom.png" width="400" height="400" loading="lazy" alt="qcd general duplrate_etacoarsezoom"></a></p>
+<h3>QCD, LST output</h3>
+<p><a href="../plots/v6/nomu_qcd/lst_eff_vxycoarse.png"><img src="../plots/v6/nomu_qcd/lst_eff_vxycoarse.png" width="400" height="400" loading="lazy" alt="qcd lst eff_vxycoarse"></a>
+<a href="../plots/v6/nomu_qcd/lst_eff_dxycoarse.png"><img src="../plots/v6/nomu_qcd/lst_eff_dxycoarse.png" width="400" height="400" loading="lazy" alt="qcd lst eff_dxycoarse"></a>
+<a href="../plots/v6/nomu_qcd/lst_eff_ptzoom.png"><img src="../plots/v6/nomu_qcd/lst_eff_ptzoom.png" width="400" height="400" loading="lazy" alt="qcd lst eff_ptzoom"></a>
+<a href="../plots/v6/nomu_qcd/lst_eff_etacoarsezoom.png"><img src="../plots/v6/nomu_qcd/lst_eff_etacoarsezoom.png" width="400" height="400" loading="lazy" alt="qcd lst eff_etacoarsezoom"></a>
+<a href="../plots/v6/nomu_qcd/lst_fakerate_ptzoom.png"><img src="../plots/v6/nomu_qcd/lst_fakerate_ptzoom.png" width="400" height="400" loading="lazy" alt="qcd lst fakerate_ptzoom"></a>
+<a href="../plots/v6/nomu_qcd/lst_fakerate_etacoarsezoom.png"><img src="../plots/v6/nomu_qcd/lst_fakerate_etacoarsezoom.png" width="400" height="400" loading="lazy" alt="qcd lst fakerate_etacoarsezoom"></a>
+<a href="../plots/v6/nomu_qcd/lst_duplrate_ptzoom.png"><img src="../plots/v6/nomu_qcd/lst_duplrate_ptzoom.png" width="400" height="400" loading="lazy" alt="qcd lst duplrate_ptzoom"></a>
+<a href="../plots/v6/nomu_qcd/lst_duplrate_etacoarsezoom.png"><img src="../plots/v6/nomu_qcd/lst_duplrate_etacoarsezoom.png" width="400" height="400" loading="lazy" alt="qcd lst duplrate_etacoarsezoom"></a></p>
+<h3>Displaced muons, hltGeneralTracks</h3>
+<p><a href="../plots/v6/nomu_muons/general_eff_vxy.png"><img src="../plots/v6/nomu_muons/general_eff_vxy.png" width="400" height="400" loading="lazy" alt="muons general eff_vxy"></a>
+<a href="../plots/v6/nomu_muons/general_eff_pt.png"><img src="../plots/v6/nomu_muons/general_eff_pt.png" width="400" height="400" loading="lazy" alt="muons general eff_pt"></a>
+<a href="../plots/v6/nomu_muons/general_eff_eta.png"><img src="../plots/v6/nomu_muons/general_eff_eta.png" width="400" height="400" loading="lazy" alt="muons general eff_eta"></a></p>
+<h3>Displaced muons, LST output</h3>
+<p><a href="../plots/v6/nomu_muons/lst_eff_vxy.png"><img src="../plots/v6/nomu_muons/lst_eff_vxy.png" width="400" height="400" loading="lazy" alt="muons lst eff_vxy"></a>
+<a href="../plots/v6/nomu_muons/lst_eff_pt.png"><img src="../plots/v6/nomu_muons/lst_eff_pt.png" width="400" height="400" loading="lazy" alt="muons lst eff_pt"></a>
+<a href="../plots/v6/nomu_muons/lst_eff_eta.png"><img src="../plots/v6/nomu_muons/lst_eff_eta.png" width="400" height="400" loading="lazy" alt="muons lst eff_eta"></a></p>
+<h3>Displaced H → SS → 4b, hltGeneralTracks</h3>
+<p><a href="../plots/v6/nomu_higgs/general_eff_vxy.png"><img src="../plots/v6/nomu_higgs/general_eff_vxy.png" width="400" height="400" loading="lazy" alt="higgs general eff_vxy"></a>
+<a href="../plots/v6/nomu_higgs/general_eff_dxy.png"><img src="../plots/v6/nomu_higgs/general_eff_dxy.png" width="400" height="400" loading="lazy" alt="higgs general eff_dxy"></a>
+<a href="../plots/v6/nomu_higgs/general_eff_pt.png"><img src="../plots/v6/nomu_higgs/general_eff_pt.png" width="400" height="400" loading="lazy" alt="higgs general eff_pt"></a>
+<a href="../plots/v6/nomu_higgs/general_eff_eta.png"><img src="../plots/v6/nomu_higgs/general_eff_eta.png" width="400" height="400" loading="lazy" alt="higgs general eff_eta"></a></p>
+<h3>Displaced H → SS → 4b, LST output</h3>
+<p><a href="../plots/v6/nomu_higgs/lst_eff_vxy.png"><img src="../plots/v6/nomu_higgs/lst_eff_vxy.png" width="400" height="400" loading="lazy" alt="higgs lst eff_vxy"></a>
+<a href="../plots/v6/nomu_higgs/lst_eff_dxy.png"><img src="../plots/v6/nomu_higgs/lst_eff_dxy.png" width="400" height="400" loading="lazy" alt="higgs lst eff_dxy"></a>
+<a href="../plots/v6/nomu_higgs/lst_eff_pt.png"><img src="../plots/v6/nomu_higgs/lst_eff_pt.png" width="400" height="400" loading="lazy" alt="higgs lst eff_pt"></a>
+<a href="../plots/v6/nomu_higgs/lst_eff_eta.png"><img src="../plots/v6/nomu_higgs/lst_eff_eta.png" width="400" height="400" loading="lazy" alt="higgs lst eff_eta"></a></p>
+</body></html>
